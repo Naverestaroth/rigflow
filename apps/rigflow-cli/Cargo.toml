@@ -1,0 +1,16 @@
+[package]
+name = "rigflow-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rigflow"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+rigflow-core = { workspace = true }
+rigflow-ingest = { workspace = true }
+serde_json = { workspace = true }
