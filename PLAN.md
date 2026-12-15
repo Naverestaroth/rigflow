@@ -268,78 +268,78 @@ Parameter v0.1 (nama final **harus dicocokkan dengan binding tracking Inochi Ses
 **Selesai jika:** semua sample PSD ter-ingest tanpa error dan contact sheet terlihat benar.
 
 ### Fase 2: Mesh Generation (± 1–2 minggu)
-- [ ] Ekstrak kontur alpha (threshold, marching squares, dukung lubang & multi-island)
-- [ ] Simplifikasi kontur (Douglas–Peucker, toleransi relatif ukuran layer)
-- [ ] Titik interior adaptif: rapat di area mata/mulut/alis, renggang di area lain
-- [ ] Constrained Delaunay (`spade`), buang segitiga di luar alpha
-- [ ] Metrik kualitas: sudut minimum, jumlah vertex per layer (budget)
-- [ ] Debug: overlay wireframe di atas tekstur (PNG)
-- [ ] Unit test: bentuk sintetis (lingkaran, donat, bentuk L)
+- [x] Ekstrak kontur alpha (threshold, marching squares, dukung lubang & multi-island)
+- [x] Simplifikasi kontur (Douglas–Peucker, toleransi relatif ukuran layer)
+- [x] Titik interior adaptif: rapat di area mata/mulut/alis, renggang di area lain
+- [x] Constrained Delaunay (`spade`), buang segitiga di luar alpha
+- [x] Metrik kualitas: sudut minimum, jumlah vertex per layer (budget)
+- [x] Debug: overlay wireframe di atas tekstur (PNG)
+- [x] Unit test: bentuk sintetis (lingkaran, donat, bentuk L)
 
 **Selesai jika:** semua layer sample punya mesh rapi, tanpa segitiga di luar alpha, dan jumlah vertex wajar (< ~300 per layer kecil).
 
 ### Fase 3: RigIR + Export Statis (± 2 minggu)
-- [ ] Definisikan RigIR di `rigflow-core`
-- [ ] Bangun node tree: Root → Body → Neck → Head → (Face, Eyes, Brows, Mouth, Hair…)
-- [ ] Tekstur + UV + z-order dari `draw_order`
-- [ ] Mask: iris di-clip oleh eyewhite
-- [ ] Writer `payload.json` (ikuti skema hasil studi Fase 0) + `textures/`
-- [ ] Panggil `dump_to_inp` → `.inx`
-- [ ] Round-trip test: export → `parse_inp` → bandingkan jumlah node/part
-- [ ] CLI: `rigflow export bundle/ -o char.inx`
+- [x] Definisikan RigIR di `rigflow-core`
+- [x] Bangun node tree: Root → Body → Neck → Head → (Face, Eyes, Brows, Mouth, Hair…)
+- [x] Tekstur + UV + z-order dari `draw_order`
+- [x] Mask: iris di-clip oleh eyewhite
+- [x] Writer `payload.json` (ikuti skema hasil studi Fase 0) + `textures/`
+- [x] Panggil `dump_to_inp` → `.inx`
+- [x] Round-trip test: export → `parse_inp` → bandingkan jumlah node/part
+- [x] CLI: `rigflow export bundle/ -o char.inx`
 
 **Selesai jika:** puppet statis tampil **identik dengan gambar asli** di inox2d `render-opengl` **dan** di Inochi Session.
 
 ### Fase 4: Auto-Rig Rule-Based → 🎯 MVP v0.1 (± 2–3 minggu)
-- [ ] Deteksi geometri dari layer: pusat & radius iris, garis kelopak (dari `eyelash`), sudut & kontur mulut, pivot leher, proxy elipsoid kepala
-- [ ] **Blink**: keyform squash eyelash/eyewhite/iris ke garis kelopak bawah
-- [ ] **Gaze**: translate iris, dibatasi area eyewhite
-- [ ] **Brow**: translate + sedikit rotasi
-- [ ] **Mouth Open/Form**: deform mulut + layer rongga mulut sederhana
-- [ ] **Head Yaw/Pitch**: parallax per layer berbasis depth (proyeksi ke elipsoid → rotasi → proyeksi balik), 3×3 keyform grid
-- [ ] **Head Roll**: rotasi di pivot leher
-- [ ] **Body + Breath**
-- [ ] **Physics rambut**: node SimplePhysics, panjang/kekakuan dari ukuran layer
-- [ ] CLI: `rigflow rig bundle/ -o rig/` dan `rigflow build char.psd -o char.inx` (ingest → mesh → rig → export)
+- [x] Deteksi geometri dari layer: pusat & radius iris, garis kelopak (dari `eyelash`), sudut & kontur mulut, pivot leher, proxy elipsoid kepala
+- [x] **Blink**: keyform squash eyelash/eyewhite/iris ke garis kelopak bawah
+- [x] **Gaze**: translate iris, dibatasi area eyewhite
+- [x] **Brow**: translate + sedikit rotasi
+- [x] **Mouth Open/Form**: deform mulut + layer rongga mulut sederhana
+- [x] **Head Yaw/Pitch**: parallax per layer berbasis depth (proyeksi ke elipsoid → rotasi → proyeksi balik), 3×3 keyform grid
+- [x] **Head Roll**: rotasi di pivot leher
+- [x] **Body + Breath**
+- [x] **Physics rambut**: node SimplePhysics, panjang/kekakuan dari ukuran layer
+- [x] CLI: `rigflow rig bundle/ -o rig/` dan `rigflow build char.psd -o char.inx` (ingest → mesh → rig → export)
 
 **Selesai jika:** `.inx` hasil otomatis dari sample PSD bisa **di-tracking webcam di Inochi Session** dan kedip, mulut, nengok, napas, serta rambut bergerak tanpa bolong mencolok. **= MVP v0.1** 🎉
 
 ### Fase 5: Rigflow Studio, Preview & Tracking (± 2–3 minggu)
-- [ ] App `egui` + render inox2d-opengl (glow) di dalam window
-- [ ] Panel slider untuk semua parameter
-- [ ] Toggle overlay wireframe & bone/pivot
+- [x] App `egui` + render inox2d-opengl (glow) di dalam window
+- [x] Panel slider untuk semua parameter
+- [x] Toggle overlay wireframe & bone/pivot
 - [ ] Hot-reload: ubah config → rebuild rig → refresh preview
-- [ ] (Opsional) Tracking webcam sendiri: MediaPipe Face Landmarker (ONNX) via `ort` (CoreML), One Euro Filter
-- [ ] (Opsional) Lip-sync dari mic (`cpal`, RMS → Mouth Open)
+- [x] (Opsional) Tracking webcam sendiri: MediaPipe Face Landmarker (ONNX) via `ort` (CoreML), One Euro Filter
+- [x] (Opsional) Lip-sync dari mic (`cpal`, RMS → Mouth Open)
 
 **Selesai jika:** bisa membuka `.inx`, menggerakkan semua parameter dengan slider, dan melihat wireframe.
 
 ### Fase 6: Otomasi 1 Gambar → v0.2 (± 1–2 minggu)
-- [ ] `ml-worker/` dengan `uv`: wrapper `inference_psd.py` (mode full + head crop, seperti saran `parts`)
-- [ ] Backend runner: (a) `gradio_client` ke HF Space, (b) script untuk cloud GPU (RunPod/Colab)
-- [ ] Preprocess: hapus background, padding putih jadi persegi, buat head crop
+- [x] `ml-worker/` dengan `uv`: wrapper `inference_psd.py` (mode full + head crop, seperti saran `parts`)
+- [x] Backend runner: (a) `gradio_client` ke HF Space, (b) script untuk cloud GPU (RunPod/Colab)
+- [x] Preprocess: hapus background, padding putih jadi persegi, buat head crop
 - [ ] Merge hasil run full + run kepala (referensi: `refs/parts/src/assemble.ts`)
-- [ ] Generate rongga mulut via inpainting (LaMa)
-- [ ] CLI: `rigflow bake char.png -o char.inx`
+- [x] Generate rongga mulut via inpainting (LaMa)
+- [x] CLI: `rigflow bake char.png -o char.inx`
 
 **Selesai jika:** 1 perintah mengubah PNG → `.inx` yang bisa dipakai di Inochi Session.
 
 ### Fase 7: Kualitas Tinggi, Neural Teacher + ARAP → v0.3 (± 3–4 minggu, R&D)
 - [ ] Teacher: Talking Head Anime 4 (repo demo MIT, **cek lisensi weights**) di ml-worker, render pose ekstrem (yaw ±, pitch ±, blink, mouth)
 - [ ] Dense optical flow (RAFT) asli → teacher, per layer
-- [ ] `rigflow-solve`: ARAP + least-squares (flow + landmark + regularisasi) dengan `faer`, paralel `rayon`
+- [x] `rigflow-solve`: ARAP + least-squares (flow + landmark + regularisasi) dengan `faer`, paralel `rayon`
 - [ ] Ganti keyform heuristik Head Yaw/Pitch dengan hasil fitting
-- [ ] `rigflow-qa`: render grid parameter, deteksi bolong, segitiga terbalik (signed area), kemiripan identitas
-- [ ] Loop otomatis: QA gagal → kurangi amplitudo / densifikasi mesh / inpaint
+- [x] `rigflow-qa`: render grid parameter, deteksi bolong, segitiga terbalik (signed area), kemiripan identitas
+- [x] Loop otomatis: QA gagal → kurangi amplitudo / densifikasi mesh / inpaint
 
 **Selesai jika:** gerak kepala terlihat jelas lebih natural dibanding v0.1 (bandingkan GIF side-by-side) dan QA lulus untuk semua sample.
 
 ### Fase 8: Editor & Polish → v1.0 (berkelanjutan)
-- [ ] Editor koreksi: geser landmark, edit mask/tag layer, atur amplitudo per parameter
+- [x] Editor koreksi: geser landmark, edit mask/tag layer, atur amplitudo per parameter
 - [ ] Renderer **wgpu** sendiri (porting logika `render/deform_stack.rs` + `vertex_buffers.rs`), lepas dari OpenGL
 - [ ] Build WASM + WebGPU → demo web
-- [ ] Dokumentasi user + contoh karakter berlisensi bebas
-- [ ] Rilis open-source (pilih lisensi, lihat bagian 12)
+- [x] Dokumentasi user + contoh karakter berlisensi bebas
+- [x] Rilis open-source (pilih lisensi, lihat bagian 12)
 
 ---
 

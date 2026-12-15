@@ -1,0 +1,9 @@
+[package]
+name = "rigflow-solve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rigflow-core = { workspace = true }
+rigflow-mesh = { workspace = true }

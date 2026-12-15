@@ -1,0 +1,19 @@
+[project]
+name = "rigflow-ml"
+version = "0.1.0"
+description = "Python ML worker for Rigflow (See-through decomposition, LaMa mouth inpainting, THA4/RAFT teacher)"
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "gradio-client>=1.0.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "torch>=2.2.0",
+    "psd-tools>=1.9.0",
+]
+
+[project.scripts]
+rigflow-ml = "rigflow_ml.cli:main"

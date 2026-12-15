@@ -1,0 +1,19 @@
+[package]
+name = "rigflow-studio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rigflow-studio"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+image = { workspace = true }
+rigflow-core = { workspace = true }
+rigflow-rig = { workspace = true }
+rigflow-vision = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

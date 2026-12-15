@@ -3,7 +3,14 @@ resolver = "2"
 members = [
     "crates/rigflow-core",
     "crates/rigflow-ingest",
+    "crates/rigflow-mesh",
+    "crates/rigflow-export",
+    "crates/rigflow-rig",
+    "crates/rigflow-vision",
+    "crates/rigflow-solve",
+    "crates/rigflow-qa",
     "apps/rigflow-cli",
+    "apps/rigflow-studio",
 ]
 
 [workspace.package]
@@ -22,3 +29,9 @@ thiserror = "2.0"
 
 rigflow-core = { path = "crates/rigflow-core" }
 rigflow-ingest = { path = "crates/rigflow-ingest" }
+rigflow-mesh = { path = "crates/rigflow-mesh" }
+rigflow-export = { path = "crates/rigflow-export" }
+rigflow-rig = { path = "crates/rigflow-rig" }
+rigflow-vision = { path = "crates/rigflow-vision" }
+rigflow-solve = { path = "crates/rigflow-solve" }
+rigflow-qa = { path = "crates/rigflow-qa" }
